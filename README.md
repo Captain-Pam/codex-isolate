@@ -1,6 +1,6 @@
 # codex-isolate
 
-`codex-isolate` is an unofficial isolated-home launcher for Codex.
+`codex-isolate` is an isolated-home launcher for Codex with multi-account support.
 
 It keeps the original `codex` command and `~/.codex` home untouched, while managing additional isolates under `~/.codex-isolate/isolates/<name>`.
 
@@ -44,6 +44,32 @@ npm install -g .
 - managed isolates live under `~/.codex-isolate/isolates/<name>`
 - stable configuration is linked from `~/.codex`
 - login state, sessions, history, and runtime files stay isolated per managed isolate
+
+### Design Overview
+
+```mermaid
+flowchart LR
+  User[User] --> CLI["codex-isolate run work"]
+  CLI -->|spawns| Codex["original codex"]
+  Codex -->|CODEX_HOME| Isolate["~/.codex-isolate/isolates/work"]
+
+  Source["~/.codex"] -->|shared symlinks| Shared["skills
+superpowers
+config.toml
+AGENTS.md"]
+  Shared -. mounted into .-> Isolate
+
+  Isolate --> State["auth.json
+accounts/
+sessions/
+history.jsonl
+log/
+state_*.sqlite"]
+
+  Source --> Unchanged["default codex setup stays unchanged"]
+```
+
+The launcher only redirects `CODEX_HOME` for the selected isolate. Shared configuration is linked from `~/.codex`, while login state and runtime data remain isolated per managed home.
 
 ## Quick Start
 
