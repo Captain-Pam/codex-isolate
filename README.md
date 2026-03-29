@@ -24,7 +24,7 @@ This project is a launcher and isolate manager. It is not a Codex plugin, and it
 ## Install
 
 ```bash
-npm install -g codex-isolate
+npm install -g @captain-pam/codex-isolate
 ```
 
 Install from the local source tree:

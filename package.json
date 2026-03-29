@@ -1,5 +1,5 @@
 {
-  "name": "codex-isolate",
+  "name": "@captain-pam/codex-isolate",
   "version": "0.1.0",
   "type": "module",
   "description": "Unofficial isolated-home launcher for Codex",
@@ -7,6 +7,9 @@
   "types": "./dist/index.d.ts",
   "bin": {
     "codex-isolate": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "repository": {
     "type": "git",
